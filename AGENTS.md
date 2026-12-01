@@ -1,8 +1,8 @@
-# AGENTS.md — Clase06_Ejercicio28
+# AGENTS.md — mi-primer-repositorio
 
 Todas las operaciones de Git se hacen **siempre sobre el repositorio de esta
-carpeta** (`C:\IAGenerativa\Clase06_Ejercicio28`). Ejecutar los comandos con
-esta carpeta como directorio de trabajo (o con `git -C C:\IAGenerativa\Clase06_Ejercicio28 ...`).
+carpeta** (`C:\IAGenerativa\mi-primer-repositorio`). Ejecutar los comandos con
+esta carpeta como directorio de trabajo (o con `git -C C:\IAGenerativa\mi-primer-repositorio ...`).
 
 ## Frases disparadoras
 

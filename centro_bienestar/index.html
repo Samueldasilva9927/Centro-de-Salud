@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro Bienestar — Kinesiología y nutrición en Catamarca</title>
+<meta name="description" content="Centro Bienestar: kinesiología y nutrición en San Fernando del Valle de Catamarca. Rehabilitación de lesiones, dolor de espalda y planes de alimentación realistas. Reservá tu turno por WhatsApp.">
+<meta name="theme-color" content="#FAF7F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E8EFE4'/%3E%3Cpath d='M16 25c0-5 0-9 0-11' stroke='%233F5945' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16 16c-4 0-6.4-2.4-6.7-6.4C12.9 9.9 15.6 12.4 16 16Z' fill='%235F7F63'/%3E%3Cpath d='M16 12.5c3.3 0 5.4-2 5.6-5.3C18.4 7.5 16.3 9.6 16 12.5Z' fill='%235F7F63'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centro Bienestar — Kinesiología y nutrición">
+<meta property="og:description" content="Recuperación y alimentación en un mismo espacio. Turnos por WhatsApp.">
+<meta property="og:locale" content="es_AR">
+
+<!--
+  ------------------------------------------------------------------
+  DATOS DE EJEMPLO — reemplazar antes de publicar
+  1. Número de WhatsApp: variable CONFIG.whatsapp (más abajo).
+     Formato: 54 9 383 XXXXXXX, sin 0, sin 15, sin espacios.
+  2. Dirección, correo, Instagram: buscar "Av. Güemes 245",
+     "hola@centrobienestar.com.ar" y "@centrobienestar.cat".
+  3. Equipo: nombres y matrículas de los profesionales.
+  Todo el detalle está en README.md.
+  ------------------------------------------------------------------
+-->
+
+<style>
+  :root{
+    --cream:#FAF7F1;
+    --paper:#FFFDF9;
+    --ink:#22302A;
+    --ink-soft:#54655C;
+    --sage:#5F7F63;
+    --sage-dark:#3F5945;
+    --sage-light:#E8EFE4;
+    --sand:#EFE7DA;
+    --line:#E2DED3;
+    --white:#fff;
+    --radius:22px;
+    --shadow:0 1px 2px rgba(34,48,42,.04), 0 12px 30px -18px rgba(34,48,42,.35);
+    --wrap:1120px;
+    --font-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{animation:none !important; transition:none !important}
+  }
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:0;
+  }
+
+  h1,h2,h3{font-family:var(--font-display); font-weight:600; letter-spacing:-.015em; margin:0}
+  h1{font-size:clamp(2.1rem, 5.2vw, 3.5rem); line-height:1.08}
+  h2{font-size:clamp(1.65rem, 3.4vw, 2.4rem); line-height:1.15}
+  h3{font-size:1.18rem; line-height:1.3}
+  p{margin:0}
+  a{color:var(--sage-dark)}
+  a:hover{color:var(--ink)}
+  img,svg{max-width:100%}
+
+  .sr-only{
+    position:absolute; left:0; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+
+  :focus-visible{outline:3px solid #8C6B3F; outline-offset:3px; border-radius:6px}
+
+  .wrap{width:min(100% - 2.5rem, var(--wrap)); margin-inline:auto}
+  @media (max-width:520px){ .wrap{width:min(100% - 1.75rem, var(--wrap))} }
+
+  .skip{
+    position:absolute; left:1rem; top:-4rem; z-index:100;
+    background:var(--ink); color:var(--white); padding:.75rem 1rem; border-radius:10px;
+    text-decoration:none; transition:top .2s;
+  }
+  .skip:focus{top:1rem; color:var(--white)}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,241,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex; align-items:center; gap:1.25rem; padding-block:.7rem}
+  .brand{display:flex; align-items:center; gap:.65rem; text-decoration:none; color:var(--ink); margin-right:auto}
+  .brand-mark{
+    width:40px; height:40px; flex:0 0 auto; border-radius:50%;
+    background:var(--sage-light); display:grid; place-items:center; color:var(--sage-dark);
+  }
+  .brand-text{display:flex; flex-direction:column; line-height:1.15}
+  .brand-text strong{font-family:var(--font-display); font-size:1.16rem; font-weight:600; letter-spacing:-.01em}
+  .brand-text span{font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft)}
+  .nav{display:flex; gap:1.35rem}
+  .nav a{color:var(--ink-soft); text-decoration:none; font-size:.94rem}
+  .nav a:hover{color:var(--ink)}
+  @media (max-width:860px){ .nav{display:none} }
+  @media (max-width:680px){ .header-inner > .btn{display:none} }
+
+  /* ---------- botones ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+    padding:.85rem 1.35rem; border-radius:999px; border:1px solid transparent;
+    font:inherit; font-size:.98rem; font-weight:600; text-decoration:none;
+    cursor:pointer; transition:background .18s, color .18s, border-color .18s, transform .18s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--sage-dark); color:#fff}
+  .btn-primary:hover{background:#33483A; color:#fff}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:#CFC9BB}
+  .btn-ghost:hover{border-color:var(--sage); color:var(--sage-dark); background:#fff}
+  .btn-sm{padding:.6rem 1.1rem; font-size:.9rem}
+  .btn-block{width:100%}
+  .icon{width:1.15em; height:1.15em; flex:0 0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 5.5rem)}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(2rem, 5vw, 4rem); align-items:center}
+  @media (max-width:880px){ .hero-grid{grid-template-columns:1fr} .hero-art{order:-1; max-width:460px} }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-size:.76rem; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--sage-dark); background:var(--sage-light);
+    padding:.42rem .8rem; border-radius:999px; margin-bottom:1.2rem;
+  }
+  .lead{color:var(--ink-soft); font-size:clamp(1.03rem, 1.6vw, 1.16rem); margin-top:1.15rem; max-width:46ch}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.9rem}
+  .chips{list-style:none; padding:0; margin:1.8rem 0 0; display:flex; flex-wrap:wrap; gap:.5rem .6rem}
+  .chips li{
+    font-size:.85rem; color:var(--ink-soft);
+    background:var(--white); border:1px solid var(--line);
+    padding:.35rem .75rem; border-radius:999px;
+  }
+  .chips li::before{content:"✓\00a0"; color:var(--sage); margin-right:.4rem; font-weight:700}
+  .hero-art svg{display:block; width:100%; height:auto}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:5rem}
+  .section{padding-block:clamp(3.2rem, 7vw, 5.5rem)}
+  .section-alt{background:var(--paper); border-block:1px solid var(--line)}
+  .section-head{max-width:62ch; margin-bottom:clamp(1.8rem, 4vw, 2.8rem)}
+  .section-head p{color:var(--ink-soft); margin-top:.7rem}
+
+  /* ---------- servicios ---------- */
+  .cards{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.25rem}
+  @media (max-width:780px){ .cards{grid-template-columns:1fr} }
+  .card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:clamp(1.4rem, 2.6vw, 2rem); box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:1rem;
+  }
+  .card-icon{
+    width:52px; height:52px; border-radius:14px; display:grid; place-items:center;
+    background:var(--sage-light); color:var(--sage-dark);
+  }
+  .card h3{font-size:1.32rem}
+  .card p{color:var(--ink-soft); font-size:.97rem}
+  .card ul{margin:0; padding-left:1.15rem; color:var(--ink-soft); font-size:.94rem; display:grid; gap:.3rem}
+  .card ul li::marker{color:var(--sage)}
+  .card .card-link{margin-top:auto; padding-top:.4rem}
+  .link-arrow{
+    display:inline-flex; align-items:center; gap:.35rem;
+    font-weight:600; font-size:.93rem; text-decoration:none;
+    border-bottom:1px solid currentColor; padding-bottom:.1rem;
+  }
+  .link-arrow svg{transition:transform .18s}
+  .link-arrow:hover svg{transform:translateX(3px)}
+
+  /* ---------- equipo ---------- */
+  .team{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.25rem}
+  @media (max-width:780px){ .team{grid-template-columns:1fr} }
+  .person{display:flex; gap:1rem; align-items:flex-start; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:1.35rem}
+  .avatar{
+    width:64px; height:64px; border-radius:50%; flex:0 0 auto;
+    background:var(--sand); color:var(--sage-dark);
+    display:grid; place-items:center; font-family:var(--font-display); font-size:1.35rem; font-weight:600;
+  }
+  .person-meta{font-size:.83rem; letter-spacing:.06em; text-transform:uppercase; color:var(--sage-dark); margin-top:.2rem}
+  .person p{color:var(--ink-soft); font-size:.94rem; margin-top:.45rem}
+
+  /* ---------- horarios ---------- */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem, 4vw, 3rem); align-items:start}
+  @media (max-width:880px){ .split{grid-template-columns:1fr} }
+  .status{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-size:.88rem; font-weight:600; padding:.4rem .8rem; border-radius:999px;
+    background:var(--sand); color:var(--ink); margin-bottom:1rem;
+  }
+  .status::before{content:""; width:9px; height:9px; border-radius:50%; background:#B07A3E}
+  .status.is-open{background:#E3EFE1; color:var(--sage-dark)}
+  .status.is-open::before{background:#4D8A57}
+  .hours{width:100%; border-collapse:collapse; font-size:.97rem}
+  .hours th, .hours td{padding:.72rem .2rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  .hours th{font-weight:600; color:var(--ink)}
+  .hours td:last-child{text-align:right; color:var(--ink-soft); white-space:nowrap}
+  .hours tr.is-today th, .hours tr.is-today td{color:var(--sage-dark)}
+  .hours tr.is-today th::after{content:" · hoy"; font-weight:400; font-size:.8rem; letter-spacing:.04em; text-transform:uppercase}
+  .hours tr.is-closed td:last-child{color:#97A199}
+  .note{font-size:.9rem; color:var(--ink-soft); margin-top:1rem}
+
+  .place{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(1.3rem, 2.6vw, 1.8rem); box-shadow:var(--shadow)}
+  .place address{font-style:normal; font-size:1.05rem; line-height:1.55}
+  .place dl{display:grid; grid-template-columns:auto 1fr; gap:.45rem 1rem; margin:1.2rem 0 0; font-size:.93rem}
+  .place dt{color:var(--ink-soft)}
+  .place dd{margin:0}
+  .place .btn{margin-top:1.3rem}
+
+  /* ---------- reserva ---------- */
+  .reserva-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(1.8rem, 4vw, 3.2rem); align-items:start}
+  @media (max-width:880px){ .reserva-grid{grid-template-columns:1fr} }
+  .pasos{list-style:none; padding:0; margin:1.6rem 0 0; display:grid; gap:1rem; counter-reset:paso}
+  .pasos li{display:grid; grid-template-columns:auto 1fr; gap:.85rem; font-size:.96rem; color:var(--ink-soft)}
+  .pasos li::before{
+    counter-increment:paso; content:counter(paso);
+    width:28px; height:28px; border-radius:50%; background:var(--sage-light); color:var(--sage-dark);
+    display:grid; place-items:center; font-size:.85rem; font-weight:700;
+  }
+
+  form{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(1.3rem, 2.8vw, 2rem); box-shadow:var(--shadow)}
+  .field{margin-bottom:1.05rem}
+  .field:last-of-type{margin-bottom:0}
+  .field label{display:block; font-size:.9rem; font-weight:600; margin-bottom:.35rem}
+  .field .hint{display:block; font-weight:400; font-size:.82rem; color:var(--ink-soft); margin-top:.15rem}
+  .field input, .field select, .field textarea{
+    width:100%; font:inherit; font-size:.96rem; color:var(--ink);
+    background:var(--cream); border:1px solid #D8D2C4; border-radius:12px;
+    padding:.7rem .8rem; transition:border-color .15s, box-shadow .15s;
+  }
+  .field textarea{resize:vertical; min-height:5.5rem}
+  .field input::placeholder, .field textarea::placeholder{color:#66756B; opacity:1}
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--sage); box-shadow:0 0 0 3px rgba(95,127,99,.18); background:#fff;
+  }
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:.85rem}
+  @media (max-width:520px){ .two{grid-template-columns:1fr} }
+  .field-error{color:#9B2C2C; font-size:.82rem; margin-top:.3rem; display:none}
+  .field-error.show{display:block}
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"]{border-color:#C4796F; background:#FDF6F5}
+  .form-foot{margin-top:1.2rem}
+  .form-note{font-size:.8rem; color:var(--ink-soft); text-align:center; margin-top:.7rem}
+  .form-feedback{margin-top:.9rem; font-size:.9rem; color:var(--sage-dark); font-weight:600; display:none}
+  .form-feedback.show{display:block}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:var(--ink); color:#DDE4DE; padding-block:2.8rem 2rem; margin-top:0}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2rem}
+  @media (max-width:780px){ .footer-grid{grid-template-columns:1fr} }
+  .site-footer h3{font-size:1.05rem; color:#fff; margin-bottom:.6rem}
+  .site-footer a{color:#DDE4DE; text-decoration:none; border-bottom:1px solid rgba(221,228,222,.3)}
+  .site-footer a:hover{color:#fff; border-color:#fff}
+  .footer-list{list-style:none; padding:0; margin:0; display:grid; gap:.45rem; font-size:.94rem}
+  .footer-brand{font-family:var(--font-display); font-size:1.3rem; color:#fff; margin-bottom:.4rem}
+  .footer-brand p{font-family:var(--font-body); font-size:.92rem; color:#B9C4BC; margin-top:.35rem; max-width:34ch}
+  .footer-bottom{
+    margin-top:2.2rem; padding-top:1.2rem; border-top:1px solid rgba(221,228,222,.18);
+    display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between;
+    font-size:.82rem; color:#A9B5AC;
+  }
+
+  /* ---------- CTA fija en celular ---------- */
+  .mobile-cta{display:none}
+  @media (max-width:680px){
+    body{padding-bottom:4.9rem}
+    .mobile-cta{
+      display:block; position:fixed; inset:auto 0 0 0; z-index:60;
+      padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));
+      background:rgba(250,247,241,.95); backdrop-filter:blur(10px);
+      border-top:1px solid var(--line);
+    }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Centro Bienestar",
+  "description": "Centro de kinesiología y nutrición en San Fernando del Valle de Catamarca.",
+  "medicalSpecialty": ["Physiotherapy", "Nutrition"],
+  "telephone": "+54 9 383 400-0000",
+  "email": "hola@centrobienestar.com.ar",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Güemes 245",
+    "addressLocality": "San Fernando del Valle de Catamarca",
+    "addressRegion": "Catamarca",
+    "addressCountry": "AR"
+  },
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"20:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"13:00"}
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c0-4.5 0-8 0-10"/>
+          <path d="M12 13c-3.4 0-5.6-2.2-5.9-5.6C9.5 7.2 11.7 9.4 12 13Z"/>
+          <path d="M12 10c2.9 0 4.8-1.9 5.1-4.8C14.2 5.3 12.3 7.1 12 10Z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Centro Bienestar</strong>
+        <span>Kinesiología y nutrición</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Secciones del sitio">
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm" href="#reserva" data-wa="Hola Centro Bienestar, quiero reservar un turno.">Reservar turno</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Catamarca · Kinesiología y nutrición</p>
+        <h1>Recuperarte y comer mejor, en un mismo lugar</h1>
+        <p class="lead">En Centro Bienestar trabajamos con turnos de 40 minutos, un equipo chico y un plan claro para cada persona. Sin apuro y sin dietas imposibles.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#reserva" data-wa="Hola Centro Bienestar, quiero reservar un turno.">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.45 3.37 1.25 4.79L2 22l5.5-1.42a9.8 9.8 0 0 0 4.54 1.12c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.82-.12-.42-.11-.96-.3-1.65-.6-2.9-1.26-4.8-4.2-4.94-4.4-.14-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.3.57-.37.76-.37.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.1.2-.15.32-.29.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.57.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.61-.14.25.09 1.6.75 1.87.89.27.14.45.2.52.32.06.11.06.66-.18 1.34Z"/></svg>
+            Reservar por WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+
+        <ul class="chips">
+          <li>Turnos de 40 minutos</li>
+          <li>Particular y con reintegro</li>
+          <li>Kinesiología y nutrición</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 560 520" role="presentation">
+          <rect width="560" height="520" rx="36" fill="#EFE7DA"/>
+          <path d="M78 330V206a92 92 0 0 1 184 0v124Z" fill="#E8EFE4"/>
+          <circle cx="170" cy="168" r="34" fill="#FBEFD9"/>
+          <path d="M78 330V206a92 92 0 0 1 184 0v124" fill="none" stroke="#5F7F63" stroke-width="2.5" opacity=".45"/>
+          <path d="M78 252h184M170 118v212" stroke="#5F7F63" stroke-width="2.5" opacity=".3"/>
+          <rect x="86" y="330" width="474" height="8" rx="4" fill="#DCD3C2"/>
+          <rect x="300" y="300" width="176" height="30" rx="15" fill="#E9E0CF"/>
+          <rect x="316" y="252" width="60" height="60" rx="12" fill="#FBF7EE"/>
+          <path d="M316 300c14-26 32-38 60-40v52Z" fill="#DCE7D6"/>
+          <path d="M374 300c-2-30 8-52 26-64" stroke="#5F7F63" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="404" cy="228" r="12" fill="#7E9E80"/>
+          <circle cx="416" cy="246" r="9" fill="#96B394"/>
+          <circle cx="392" cy="244" r="8" fill="#96B394"/>
+          <rect x="296" y="424" width="196" height="6" rx="3" fill="#DCD3C2"/>
+          <circle cx="394" cy="404" r="18" fill="#FBEFD9"/>
+          <rect x="384" y="404" width="20" height="18" rx="4" fill="#FBF7EE" stroke="#C9BFA9" stroke-width="2"/>
+          <path d="M118 400c0-16 10-28 24-32 14 4 24 16 24 32v28H118Z" fill="#DCE7D6"/>
+          <rect x="106" y="428" width="72" height="8" rx="4" fill="#C9BFA9"/>
+          <path d="M226 392c0-10 6-18 16-21 10 3 16 11 16 21v36h-32Z" fill="#EEF2E9"/>
+          <rect x="216" y="428" width="52" height="8" rx="4" fill="#C9BFA9"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Servicios</p>
+        <h2>Dos especialidades, un mismo seguimiento</h2>
+        <p>Si estás saliendo de una lesión o querés ordenar tu alimentación, empezamos por escucharte y después armamos el plan.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="4.5" r="2.2"/>
+              <path d="M12 7v6"/>
+              <path d="M12 13 8 17M12 13l4 4"/>
+              <path d="M9.5 9.5 6 11M14.5 9.5 18 11"/>
+              <path d="M5 21h14"/>
+            </svg>
+          </span>
+          <h3>Kinesiología</h3>
+          <p>Rehabilitación de lesiones, dolor de espalda y recuperación después de una cirugía. Trabajamos con ejercicio terapéutico y seguimiento semana a semana.</p>
+          <ul>
+            <li>Evaluación inicial y objetivos claros</li>
+            <li>Rehabilitación deportiva</li>
+            <li>Terapia manual y movilidad</li>
+            <li>Ejercicios para hacer en casa</li>
+          </ul>
+          <p class="card-link">
+            <a class="link-arrow" href="#reserva" data-servicio="Kinesiología">
+              Consultar por kinesiología
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21c0-6 0-9 0-11"/>
+              <path d="M12 12c-3.6 0-6-2.4-6.2-6C9.4 6 11.8 8.4 12 12Z"/>
+              <path d="M12 9.5c2.9 0 4.8-1.9 5-4.8C14.2 4.7 12.3 6.6 12 9.5Z"/>
+              <path d="M4 21h16"/>
+            </svg>
+          </span>
+          <h3>Nutrición</h3>
+          <p>Planes realistas, sin dietas de hambre. Para bajar de peso, mejorar la energía o acompañar un tratamiento médico.</p>
+          <ul>
+            <li>Primera consulta con mediciones</li>
+            <li>Plan adaptado a tus horarios</li>
+            <li>Seguimiento quincenal o mensual</li>
+            <li>Educación alimentaria</li>
+          </ul>
+          <p class="card-link">
+            <a class="link-arrow" href="#reserva" data-servicio="Nutrición">
+              Consultar por nutrición
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Equipo</p>
+        <h2>Quién te va a atender</h2>
+        <p>Siempre la misma persona de principio a fin, para que no tengas que explicar todo de nuevo en cada turno.</p>
+      </div>
+
+      <div class="team">
+        <article class="person">
+          <span class="avatar" aria-hidden="true">MA</span>
+          <div>
+            <h3>Lic. Martina Aguirre</h3>
+            <p class="person-meta">Kinesióloga · MP 1234</p>
+            <p>Rehabilitación de columna, lesiones deportivas y postoperatorios. Trabaja con objetivos medibles y ejercicios que puedas sostener.</p>
+          </div>
+        </article>
+
+        <article class="person">
+          <span class="avatar" aria-hidden="true">TF</span>
+          <div>
+            <h3>Lic. Tomás Ferreyra</h3>
+            <p class="person-meta">Nutricionista · MP 5678</p>
+            <p>Alimentación con enfoque realista: comidas de todos los días, sin prohibiciones imposibles y con seguimiento cercano.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIOS + UBICACIÓN -->
+  <section id="horarios" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Horarios y ubicación</p>
+        <h2>Cuándo y dónde encontrarnos</h2>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="status" id="estado" role="status" aria-live="polite">Consultando horario…</p>
+
+          <table class="hours">
+            <caption class="sr-only">Días y horarios de atención</caption>
+            <thead>
+              <tr><th scope="col">Día</th><th scope="col" style="text-align:right">Atención</th></tr>
+            </thead>
+            <tbody id="tabla-horarios">
+              <tr data-dia="1"><th scope="row">Lunes</th><td>8:00 – 20:00</td></tr>
+              <tr data-dia="2"><th scope="row">Martes</th><td>8:00 – 20:00</td></tr>
+              <tr data-dia="3"><th scope="row">Miércoles</th><td>8:00 – 20:00</td></tr>
+              <tr data-dia="4"><th scope="row">Jueves</th><td>8:00 – 20:00</td></tr>
+              <tr data-dia="5"><th scope="row">Viernes</th><td>8:00 – 20:00</td></tr>
+              <tr data-dia="6"><th scope="row">Sábado</th><td>8:00 – 13:00</td></tr>
+              <tr data-dia="0" class="is-closed"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+
+          <p class="note">Los turnos se confirman por WhatsApp. Si necesitás reprogramar, avisanos con 24 horas de anticipación así le damos el lugar a otra persona.</p>
+        </div>
+
+        <div class="place">
+          <h3>Dónde estamos</h3>
+          <address>
+            Av. Güemes 245<br>
+            San Fernando del Valle de Catamarca<br>
+            Catamarca, Argentina
+          </address>
+
+          <dl>
+            <dt>Referencia</dt>
+            <dd>A media cuadra de la plaza principal, planta baja.</dd>
+            <dt>Accesibilidad</dt>
+            <dd>Entrada sin escalones y baño adaptado.</dd>
+            <dt>Estacionamiento</dt>
+            <dd>Sobre la calle, con lugares libres por la mañana.</dd>
+          </dl>
+
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+G%C3%BCemes+245+San+Fernando+del+Valle+de+Catamarca" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Ver en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section id="reserva" class="section">
+    <div class="wrap reserva-grid">
+      <div>
+        <p class="eyebrow">Reservá tu turno</p>
+        <h2>Contanos qué necesitás y te respondemos</h2>
+        <p class="lead">Completá los datos y se abre WhatsApp con el mensaje armado. Del otro lado lo lee una persona del centro, no un robot.</p>
+
+        <ol class="pasos">
+          <li>Elegís servicio, día y franja horaria.</li>
+          <li>Se abre WhatsApp con tu pedido escrito.</li>
+          <li>Te confirmamos el horario exacto y la matrícula que te atiende.</li>
+        </ol>
+      </div>
+
+      <form id="form-reserva" novalidate>
+        <div class="field">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido" aria-describedby="err-nombre">
+          <p class="field-error" id="err-nombre">Escribí tu nombre para que sepamos quién consulta.</p>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="servicio">Servicio</label>
+            <select id="servicio" name="servicio">
+              <option value="Kinesiología">Kinesiología</option>
+              <option value="Nutrición">Nutrición</option>
+              <option value="No estoy seguro/a">No estoy seguro/a</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="franja">Franja horaria</label>
+            <select id="franja" name="franja">
+              <option value="Mañana (8 a 13)">Mañana (8 a 13)</option>
+              <option value="Tarde (13 a 20)">Tarde (13 a 20)</option>
+              <option value="Me adapto">Me adapto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fecha">Día preferido <span class="hint">Elegí una fecha; si no te sirve, lo vemos por WhatsApp.</span></label>
+          <input id="fecha" name="fecha" type="date" aria-describedby="err-fecha">
+          <p class="field-error" id="err-fecha">Elegí un día a partir de hoy.</p>
+        </div>
+
+        <div class="field">
+          <label for="mensaje">Algo que quieras contarnos <span class="hint">Opcional: obra social, lesión, o si es tu primera vez.</span></label>
+          <textarea id="mensaje" name="mensaje" rows="3" placeholder="Por ejemplo: me duele la espalda desde hace un mes"></textarea>
+        </div>
+
+        <div class="form-foot">
+          <button class="btn btn-primary btn-block" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.45 3.37 1.25 4.79L2 22l5.5-1.42a9.8 9.8 0 0 0 4.54 1.12c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.82-.12-.42-.11-.96-.3-1.65-.6-2.9-1.26-4.8-4.2-4.94-4.4-.14-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.3.57-.37.76-.37.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.1.2-.15.32-.29.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.57.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.61-.14.25.09 1.6.75 1.87.89.27.14.45.2.52.32.06.11.06.66-.18 1.34Z"/></svg>
+            Enviar por WhatsApp
+          </button>
+          <p class="form-feedback" id="feedback" role="status" aria-live="polite"></p>
+          <p class="form-note">No se guarda nada en esta página: el mensaje se arma en tu teléfono.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Centro Bienestar</p>
+        <p>Kinesiología y nutrición en San Fernando del Valle de Catamarca. Turnos de 40 minutos, atención particular y con reintegro.</p>
+      </div>
+
+      <div>
+        <h3>Contacto</h3>
+        <ul class="footer-list">
+          <li><a href="mailto:hola@centrobienestar.com.ar">hola@centrobienestar.com.ar</a></li>
+          <li><a href="https://instagram.com/centrobienestar.cat" target="_blank" rel="noopener">@centrobienestar.cat</a></li>
+          <li><a href="#reserva" data-wa="Hola Centro Bienestar, quiero hacer una consulta.">WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Dónde</h3>
+        <ul class="footer-list">
+          <li>Av. Güemes 245</li>
+          <li>Catamarca, Argentina</li>
+          <li>Lun a vie 8–20 · Sáb 8–13</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="anio">2026</span> Centro Bienestar · Matrículas MP 1234 y MP 5678</span>
+      <span>Datos de contacto de ejemplo: reemplazalos antes de publicar.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-primary btn-block" href="#reserva" data-wa="Hola Centro Bienestar, quiero reservar un turno.">
+    Reservar por WhatsApp
+  </a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     DATOS DEL NEGOCIO — único lugar para cambiar el WhatsApp
+     Formato: 54 + 9 + código de área + número, sin 0, sin 15.
+     ============================================================ */
+  var CONFIG = {
+    whatsapp: '5493834000000', // EJEMPLO — reemplazar por el real
+    horarios: {                // 0 = domingo … 6 = sábado
+      0: null,
+      1: ['08:00', '20:00'],
+      2: ['08:00', '20:00'],
+      3: ['08:00', '20:00'],
+      4: ['08:00', '20:00'],
+      5: ['08:00', '20:00'],
+      6: ['08:00', '13:00']
+    }
+  };
+
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+  function aMinutos(hhmm) {
+    var p = hhmm.split(':');
+    return Number(p[0]) * 60 + Number(p[1]);
+  }
+
+  function waUrl(texto) {
+    return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto);
+  }
+
+  /* --- links de WhatsApp con mensaje precargado --- */
+  function enlazarWhatsApp() {
+    var links = document.querySelectorAll('[data-wa]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].href = waUrl(links[i].getAttribute('data-wa'));
+      links[i].target = '_blank';
+      links[i].rel = 'noopener';
+    }
+  }
+
+  /* --- estado abierto / cerrado y próxima apertura --- */
+  function estado() {
+    var ahora = new Date();
+    var dia = ahora.getDay();
+    var min = ahora.getHours() * 60 + ahora.getMinutes();
+    var hoy = CONFIG.horarios[dia];
+
+    if (hoy && min >= aMinutos(hoy[0]) && min < aMinutos(hoy[1])) {
+      return { abierto: true, texto: 'Abierto ahora · hasta las ' + hoy[1] };
+    }
+
+    for (var d = 0; d <= 7; d++) {
+      var f = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + d);
+      var rango = CONFIG.horarios[f.getDay()];
+      if (!rango) continue;
+
+      var inicio = aMinutos(rango[0]);
+      if (d === 0 && min >= inicio) continue; // hoy ya pasó la apertura
+
+      var cuando;
+      if (d === 0) cuando = 'hoy';
+      else if (d === 1) cuando = 'mañana';
+      else cuando = 'el ' + DIAS[f.getDay()];
+
+      return { abierto: false, texto: 'Cerrado ahora · abre ' + cuando + ' a las ' + rango[0] };
+    }
+
+    return { abierto: false, texto: 'Cerrado ahora' };
+  }
+
+  function pintarEstado() {
+    var el = document.getElementById('estado');
+    if (!el) return;
+    var e = estado();
+    el.textContent = e.texto;
+    el.classList.toggle('is-open', e.abierto);
+
+    var filas = document.querySelectorAll('#tabla-horarios tr');
+    var hoy = new Date().getDay();
+    for (var i = 0; i < filas.length; i++) {
+      filas[i].classList.toggle('is-today', Number(filas[i].getAttribute('data-dia')) === hoy);
+    }
+  }
+
+  /* --- formulario de reserva --- */
+  function hoyISO() {
+    var d = new Date();
+    var mes = String(d.getMonth() + 1).padStart(2, '0');
+    var dia = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + mes + '-' + dia;
+  }
+
+  function fechaLarga(valor) {
+    var partes = valor.split('-');
+    var d = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+    var texto = new Intl.DateTimeFormat('es-AR', {
+      weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
+    }).format(d);
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
+
+  function marcarError(campo, idError, hayError) {
+    var error = document.getElementById(idError);
+    if (campo) campo.setAttribute('aria-invalid', hayError ? 'true' : 'false');
+    if (error) error.classList.toggle('show', hayError);
+  }
+
+  function iniciarFormulario() {
+    var form = document.getElementById('form-reserva');
+    if (!form) return;
+
+    var nombre = document.getElementById('nombre');
+    var servicio = document.getElementById('servicio');
+    var franja = document.getElementById('franja');
+    var fecha = document.getElementById('fecha');
+    var mensaje = document.getElementById('mensaje');
+    var feedback = document.getElementById('feedback');
+
+    fecha.min = hoyISO();
+
+    // los enlaces "consultar por X" preseleccionan el servicio
+    var atajos = document.querySelectorAll('[data-servicio]');
+    for (var i = 0; i < atajos.length; i++) {
+      atajos[i].addEventListener('click', function (ev) {
+        servicio.value = ev.currentTarget.getAttribute('data-servicio');
+        window.setTimeout(function () { nombre.focus({ preventScroll: true }); }, 400);
+      });
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      feedback.classList.remove('show');
+
+      var okNombre = nombre.value.trim().length >= 2;
+      marcarError(nombre, 'err-nombre', !okNombre);
+
+      var okFecha = fecha.value !== '' && fecha.value >= hoyISO();
+      marcarError(fecha, 'err-fecha', !okFecha);
+
+      if (!okNombre) { nombre.focus(); return; }
+      if (!okFecha) { fecha.focus(); return; }
+
+      var lineas = [
+        'Hola Centro Bienestar, quiero reservar un turno.',
+        '',
+        '• Nombre: ' + nombre.value.trim(),
+        '• Servicio: ' + servicio.value,
+        '• Día preferido: ' + fechaLarga(fecha.value),
+        '• Franja: ' + franja.value
+      ];
+
+      var extra = mensaje.value.trim();
+      if (extra) lineas.push('• Comentario: ' + extra);
+
+      var url = waUrl(lineas.join('\n'));
+      var ventana = window.open(url, '_blank', 'noopener');
+
+      if (ventana) {
+        feedback.textContent = 'Abrimos WhatsApp con tu mensaje. Si no se abrió, usá el botón de abajo.';
+      } else {
+        feedback.textContent = 'Tu navegador bloqueó la ventana: abrí WhatsApp desde el enlace de abajo.';
+        var enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.target = '_blank';
+        enlace.rel = 'noopener';
+        enlace.textContent = ' Abrir WhatsApp con mi reserva';
+        enlace.style.display = 'inline-block';
+        enlace.style.marginTop = '.4rem';
+        feedback.appendChild(enlace);
+      }
+      feedback.classList.add('show');
+    });
+  }
+
+  function iniciarAnio() {
+    var el = document.getElementById('anio');
+    if (el) el.textContent = String(new Date().getFullYear());
+  }
+
+  enlazarWhatsApp();
+  pintarEstado();
+  iniciarFormulario();
+  iniciarAnio();
+})();
+</script>
+</body>
+</html>
