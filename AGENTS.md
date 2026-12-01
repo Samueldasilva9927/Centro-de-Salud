@@ -19,4 +19,5 @@ esta carpeta como directorio de trabajo (o con `git -C C:\IAGenerativa\mi-primer
 - Antes de commitear, revisar `git status` para saber qué archivos entran.
 - Si no hay cambios para commitear, avisar en lugar de inventar un commit.
 - Al terminar cada tarea, registrar qué pedimos / qué hicimos / qué falta en
-  `HISTORIAL.md` de esta carpeta, según la regla del workspace.
+  `HISTORIAL_REPO.md`, que es el historial de tareas del repositorio.
+  (`HISTORIAL.md` es el historial del sitio web.)
