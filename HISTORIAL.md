@@ -89,3 +89,17 @@
   `crear_datos_word.py`, `mis_datos.docx` y este historial con un mensaje que
   describe el cambio, y luego hice push a `origin/main`.
 - **Falta:** Nada.
+## 2026-12-01 — Subir la página web y corregir la ruta en `AGENTS.md`
+
+- **Pedimos:** «subí los cambios al repositorio», después de elegir que se
+  suban las dos cosas: la página web nueva y el arreglo de la ruta en
+  `AGENTS.md`.
+- **Hicimos:** Copié `centro_bienestar/` (índice, `README.md`, `HISTORIAL.md` y
+  las dos vistas PNG) desde el workspace al repositorio y actualicé `AGENTS.md`,
+  que seguía apuntando a `C:\IAGenerativa\Clase06_Ejercicio28`, carpeta que se
+  borró al clonar el repo en `mi-primer-repositorio`. Revisé `git status`,
+  commiteé con mensaje descriptivo (`f01ce6e`) y ejecuté `git push origin main`
+  (`91dfa8c..f01ce6e`). Verifiqué con `git rev-parse` que `HEAD` y `origin/main`
+  quedaron en el mismo commit.
+- **Falta:** Publicar la página (por ejemplo con GitHub Pages) y reemplazar los
+  datos de ejemplo del sitio: WhatsApp, dirección, correo, Instagram y equipo.
