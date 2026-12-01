@@ -89,6 +89,7 @@
   `crear_datos_word.py`, `mis_datos.docx` y este historial con un mensaje que
   describe el cambio, y luego hice push a `origin/main`.
 - **Falta:** Nada.
+
 ## 2026-12-01 — Subir la página web y corregir la ruta en `AGENTS.md`
 
 - **Pedimos:** «subí los cambios al repositorio», después de elegir que se
