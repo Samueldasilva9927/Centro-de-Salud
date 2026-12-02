@@ -1,4 +1,4 @@
-# Centro Bienestar — sitio web
+# El lugar preferido para tu salud — sitio web
 
 Página de una sola hoja para un centro de **kinesiología y nutrición** en
 Catamarca. El objetivo es que la persona que entra **reserve su turno por

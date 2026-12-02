@@ -30,3 +30,19 @@
 - **Falta:** Reemplazar los datos de ejemplo (WhatsApp, dirección, correo,
   Instagram, nombres y matrículas del equipo) y, si hay, sumar fotos reales del
   lugar. Después, publicarlo.
+
+## 2026-12-01 — Cambiar el nombre a «El lugar preferido para tu salud»
+
+- **Pedimos:** En la página creada, cambiar el nombre «Centro Bienestar» por
+  «El lugar preferido para tu salud».
+- **Hicimos:** Reemplacé el nombre en el título, la meta descripción, los datos
+  para redes, el JSON-LD, el encabezado, el pie y la línea de copyright. Ajusté
+  los mensajes de WhatsApp para que se lean naturales («Hola, quiero reservar un
+  turno en El lugar preferido para tu salud.») y el texto de portada quedó con
+  el nombre entre comillas angulares. Verifiqué en el navegador: 0 errores de
+  consola, sin desborde horizontal de 320 a 1360 px, el encabezado entra en una
+  línea desde 375 px y en dos a 320 px, y los enlaces de WhatsApp llevan el
+  mensaje nuevo. Regeneré las dos capturas.
+- **Falta:** Confirmar cómo se escribe el nombre en el correo, el dominio y el
+  Instagram de ejemplo, que siguen como `centrobienestar`. Reemplazar los datos
+  reales de contacto y del equipo.

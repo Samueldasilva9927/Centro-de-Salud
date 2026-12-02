@@ -122,3 +122,16 @@
   `vista-escritorio.png`, `vista-celular.png` y `README.md`.
 - **Falta:** Activar GitHub Pages apuntando a la raíz y reemplazar los datos de
   ejemplo del sitio (WhatsApp, dirección, correo, Instagram y equipo).
+
+## 2026-12-01 — Cambiar el nombre del sitio
+
+- **Pedimos:** En la página, cambiar «Centro Bienestar» por «El lugar preferido
+  para tu salud».
+- **Hicimos:** Actualicé título, meta descripción, datos para redes, JSON-LD,
+  encabezado, pie, copyright y los mensajes de WhatsApp; la portada quedó con el
+  nombre entre comillas angulares. Copié desde `centro_bienestar/` el
+  `index.html`, `README.md`, `HISTORIAL.md` y las dos capturas nuevas a la raíz
+  del repositorio. Verifiqué en el navegador: 0 errores de consola, sin desborde
+  de 320 a 1360 px y el encabezado en una línea desde 375 px.
+- **Falta:** Confirmar el correo, el dominio y el Instagram (siguen como
+  `centrobienestar`) y subir estos cambios.
