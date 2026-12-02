@@ -135,3 +135,16 @@
   de 320 a 1360 px y el encabezado en una línea desde 375 px.
 - **Falta:** Confirmar el correo, el dominio y el Instagram (siguen como
   `centrobienestar`) y subir estos cambios.
+
+## 2026-12-01 — Repositorio renombrado a `Centro-de-Salud`
+
+- **Pedimos:** Tomar `https://github.com/Samueldasilva9927/Centro-de-Salud.git`
+  como el nuevo dominio del proyecto y que la carpeta local coincida.
+- **Hicimos:** Verifiqué que la URL nueva devuelve el mismo commit `f5eb4aa` que
+  la anterior (GitHub redirige el nombre viejo), así que es el mismo repositorio
+  renombrado. Cambié el `origin` con `git remote set-url`, renombré la carpeta
+  local `mi-primer-repositorio` a `Centro-de-Salud` y actualicé las rutas en
+  `AGENTS.md`. Confirmé `main` sincronizada con `origin/main` y sin cambios
+  pendientes.
+- **Falta:** Activar GitHub Pages en el repo nuevo; el sitio quedaría en
+  `https://samueldasilva9927.github.io/Centro-de-Salud/`.

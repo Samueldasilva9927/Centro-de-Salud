@@ -1,8 +1,8 @@
-# AGENTS.md — mi-primer-repositorio
+# AGENTS.md — Centro-de-Salud
 
 Todas las operaciones de Git se hacen **siempre sobre el repositorio de esta
-carpeta** (`C:\IAGenerativa\mi-primer-repositorio`). Ejecutar los comandos con
-esta carpeta como directorio de trabajo (o con `git -C C:\IAGenerativa\mi-primer-repositorio ...`).
+carpeta** (`C:\IAGenerativa\Centro-de-Salud`). Ejecutar los comandos con
+esta carpeta como directorio de trabajo (o con `git -C C:\IAGenerativa\Centro-de-Salud ...`).
 
 ## Frases disparadoras
 
