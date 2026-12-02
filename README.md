@@ -6,6 +6,7 @@ WhatsApp**: el formulario arma el mensaje y lo abre listo para enviar.
 
 - Archivo: `index.html` (todo adentro: HTML + CSS + JavaScript, sin dependencias).
 - Vistas: `vista-escritorio.png` y `vista-celular.png`.
+- Publicado en: <https://samueldasilva9927.github.io/Centro-de-Salud/>
 - No usa base de datos ni servidor: se puede publicar como archivo estático.
 
 ## Cómo verla

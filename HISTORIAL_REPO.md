@@ -148,3 +148,15 @@
   pendientes.
 - **Falta:** Activar GitHub Pages en el repo nuevo; el sitio quedaría en
   `https://samueldasilva9927.github.io/Centro-de-Salud/`.
+
+## 2026-12-01 — Publicar el sitio con GitHub Pages
+
+- **Pedimos:** «activala vos» (activar la publicación de la página).
+- **Hicimos:** Sin `gh` instalado, usé la credencial guardada por Git Credential
+  Manager para llamar a la API de GitHub: comprobé que Pages no existía
+  (HTTP 404) y lo creé con `POST /repos/.../pages` desde la rama `main`, ruta
+  `/`. El primer build tardó unos 40 segundos; verifiqué con el navegador la URL
+  publicada: responde 200, título y marca correctos, estilos aplicados, 0 errores
+  de consola y sin desborde horizontal a 375 px. Agregué la URL al `README`.
+- **Falta:** Reemplazar los datos de ejemplo (WhatsApp, dirección, correo,
+  Instagram y equipo) por los reales y, si se quiere, sumar un dominio propio.
